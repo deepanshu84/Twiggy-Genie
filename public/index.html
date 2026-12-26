@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f7f3"><title>Twiggy Genie | Food on your terms</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<div class="workspace">
+ <aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">✦</span><span>Twiggy <strong>Genie</strong><small>FOOD ON YOUR TERMS</small></span></a>
+  <button id="new-chat" class="new-chat"><span>＋</span> New conversation</button>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" id="nav-chat"><span>◉</span> Genie chat</button>
+  <button class="nav" id="nav-orders"><span>▤</span> My orders <span id="order-count" class="nav-count"></span></button>
+  <button class="nav" id="nav-profile"><span>◎</span> Preferences</button>
+  <button class="nav" id="nav-mcp"><span>↗</span> Connect MCP</button>
+  <div class="side-bottom"><div class="safe-card"><span class="side-shield">✓</span><div><b>Safety first</b><p>Your diet and allergies are checked by code, on every order.</p></div></div><button class="profile-button" id="open-auth"><span class="avatar" id="avatar">G</span><span><b id="user-label">Guest session</b><small id="user-city">Bengaluru, IN</small></span><span class="profile-more">···</span></button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="mobile-brand"><span>✦</span> Twiggy Genie</div><div class="top-title"><span class="status-dot"></span><b>Genie</b><span class="divider-vertical"></span><span>AI food assistant</span></div><div class="top-actions"><span id="agent-mode" class="connection"><span class="status-dot"></span> Ready</span><button id="voice-toggle" class="icon-button" title="Read replies aloud" aria-pressed="false">◖))</button><button id="mobile-account" class="icon-button" title="Account">◎</button><button id="mobile-cart" class="icon-button" title="Toggle cart">🛒</button></div></header>
+  <section class="conversation" id="conversation" aria-live="polite">
+   <div id="welcome" class="welcome"><div class="welcome-art"><span>✦</span><span class="spark small">✧</span><span class="spark tiny">✦</span></div><div class="eyebrow">YOUR PERSONAL FOOD CONCIERGE</div><h1>What's on<br>your <em>mind?</em></h1><p>Tell me what you're craving. I'll find the right food, check your preferences, and only order when you say so.</p>
+    <div class="suggestions"><button class="suggestion" data-prompt="Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"><span class="suggestion-icon orange">🌶</span><span><b>Spicy & fast</b><small>Under ₹300 · within 30 min</small></span><span class="arrow">↗</span></button>
+    <button class="suggestion" id="meal-suggestion" data-prompt="Find me a light healthy lunch"><span class="suggestion-icon green">🥗</span><span><b>Something light</b><small>Find a nourishing lunch</small></span><span class="arrow">↗</span></button>
+    <button class="suggestion" data-prompt="A dessert under ₹150"><span class="suggestion-icon violet">🍨</span><span><b>Sweet escape</b><small>A dessert under ₹150</small></span><span class="arrow">↗</span></button>
+    <button class="suggestion" data-prompt="Mujhe kuch teekha aur veg khana chahiye under ₹250"><span class="suggestion-icon yellow">💬</span><span><b>Desi cravings</b><small>Ask Genie in Hinglish</small></span><span class="arrow">↗</span></button></div>
+   </div>
+   <div id="messages" class="messages"></div>
+  </section>
+  <div class="composer-wrap"><div class="composer" id="composer"><textarea id="prompt" placeholder="Ask Genie anything about food…" rows="1" maxlength="2000" aria-label="Message Genie"></textarea><div class="composer-actions"><button id="microphone" class="icon-button mic" title="Voice ordering" aria-label="Voice ordering">🎙</button><button id="send" class="send" aria-label="Send message">↑</button></div></div><div class="composer-caption"><span>✓</span> No orders are placed without your confirmation. <span class="voice-hint">English · Hindi · Hinglish</span></div></div>
+ </main>
+ <aside id="cart-panel" class="cart-panel">
+  <div class="cart-header"><div><h2>Your cart</h2><p>Updates as Genie finds your food.</p></div><span class="cart-count" id="cart-count">0</span></div>
+  <div id="profile-summary" class="profile-summary"><div class="profile-summary-label"><span>YOUR PREFERENCES</span><button id="edit-profile">Edit</button></div><div class="preference-row" id="preferences"></div><div class="location"><span>⌖</span><div><b id="location-city">Bengaluru</b><small id="location-address">Delivery address</small></div></div></div>
+  <div id="cart-items" class="cart-items"><div class="empty-cart"><div class="empty-icon">🛍</div><b>Nothing in your cart yet</b><p>Start a conversation and I'll help you find something delicious.</p></div></div>
+  <div id="tracking" class="tracking" hidden></div>
+  <div class="cart-bottom"><div class="totals"><span>Item subtotal</span><b id="subtotal">₹0</b></div><div class="totals muted"><span>Delivery (demo)</span><span>₹0</span></div><div class="total-line"><span>Total</span><strong id="total">₹0</strong></div><div id="cart-warning" class="cart-warning" hidden></div><button id="review-cart" class="review-button" disabled>Review order <span>→</span></button><div class="trust-note">🔒 Secured by server-side verification</div></div>
+ </aside>
+</div>
+<dialog id="dialog"><div class="dialog-content" id="dialog-content"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="/app.js"></script>
+</body></html>
